@@ -1,0 +1,78 @@
+html, body {
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  -webkit-app-region: drag;
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+}
+
+.lyrics-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.lyric-line {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.3s, transform 0.3s, font-size 0.3s;
+  will-change: transform, opacity, font-size;
+  margin: 10px 0;
+}
+
+.lyric-current {
+  opacity: 1;
+  font-size: 28px;
+  font-weight: 700;
+  transform: scale(1.05);
+}
+
+.lyric-previous, .lyric-next {
+  opacity: 0.4;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.lyric-entering {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+.status-message {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.plain-lyrics {
+  font-size: 20px;
+  opacity: 0.8;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  -webkit-app-region: no-drag;
+}
+
+/* Media query for small overlay sizes */
+@media (max-width: 400px), (max-height: 200px) {
+  .lyric-current {
+    font-size: 22px;
+  }
+  .lyric-previous, .lyric-next {
+    font-size: 16px;
+  }
+}

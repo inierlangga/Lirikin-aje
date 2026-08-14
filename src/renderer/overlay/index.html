@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lirikin aje Overlay</title>
+  <link rel="stylesheet" href="./overlay.css">
+</head>
+<body>
+  <div class="lyrics-container" id="lyrics-container">
+    <div class="taskbar-widget" id="taskbar-widget">
+      <img id="album-cover" class="album-cover hidden" alt="Album Cover" />
+      <div class="taskbar-text-group">
+        <div class="taskbar-current" id="taskbar-current">Connecting...</div>
+        <div class="taskbar-next" id="taskbar-next"></div>
+      </div>
+    </div>
+    <div class="lyric-previous" id="lyric-previous"></div>
+    <div class="lyric-current" id="lyric-current"></div>
+    <div class="lyric-next" id="lyric-next"></div>
+    <div class="status-message" id="status-message">Connecting...</div>
+  </div>
+  <script type="module" src="./overlay.ts"></script>
+</body>
+</html>

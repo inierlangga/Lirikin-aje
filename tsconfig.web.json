@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "composite": true,
+    "outDir": "./out",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "types": []
+  },
+  "include": [
+    "src/renderer/**/*",
+    "src/shared/types.ts"
+  ]
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lirikin aje - Settings</title>
+  <link rel="stylesheet" href="./settings.css">
+</head>
+<body>
+  <div class="window-drag"></div>
+  <div class="window-controls">
+    <button id="btn-win-minimize" class="win-btn" title="Minimize">&minus;</button>
+    <button id="btn-win-close" class="win-btn btn-close" title="Close">&times;</button>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">🎵</div>
+        <div class="brand-info">
+          <h1>Lirikin aje</h1>
+          <span id="version" class="version-tag">v1.0.0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <!-- Spotify Connection Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Spotify Connection</h2>
+          <span id="spotify-status-badge" class="badge">Checking...</span>
+        </div>
+        <div class="card-body spotify-row">
+          <div class="user-info">
+            <span id="spotify-username" class="username">Not connected</span>
+          </div>
+          <div class="actions">
+            <button id="btn-login" class="btn-spotify">Connect Spotify</button>
+            <button id="btn-logout" class="btn-outline hidden">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overlay Appearance Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Overlay Appearance</h2>
+        </div>
+        <div class="card-body form-grid">
+          <div class="form-group col-span-2">
+            <label for="setting-positionPreset">Lokasi Overlay (Position)</label>
+            <select id="setting-positionPreset" class="form-control">
+              <option value="taskbar">📌 Di Taskbar (Taskbar Dock)</option>
+              <option value="top-left">↖ Atas Kiri (Top-Left)</option>
+              <option value="top-center">⬆ Atas Tengah (Top-Center)</option>
+              <option value="top-right">↗ Atas Kanan (Top-Right)</option>
+              <option value="bottom-left">↙ Bawah Kiri (Bottom-Left)</option>
+              <option value="bottom-center">⬇ Bawah Tengah (Bottom-Center)</option>
+              <option value="bottom-right">↘ Bawah Kanan (Bottom-Right)</option>
+              <option value="custom">✋ Custom (Bebas Drag)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="setting-fontFamily">Font Family</label>
+            <select id="setting-fontFamily" class="form-control">
+              <option value="Segoe UI">Segoe UI</option>
+              <option value="Inter">Inter</option>
+              <option value="Arial">Arial</option>
+              <option value="sans-serif">Sans-serif</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="setting-fontWeight">Font Weight</label>
+            <select id="setting-fontWeight" class="form-control">
+              <option value="300">Light (300)</option>
+              <option value="400">Regular (400)</option>
+              <option value="500">Medium (500)</option>
+              <option value="700">Bold (700)</option>
+              <option value="900">Black (900)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="setting-color">Text Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="setting-color" class="form-color" value="#ffffff">
+              <span class="color-label">Pilih Warna Teks</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setting-alignment">Text Alignment</label>
+            <select id="setting-alignment" class="form-control">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+
+          <div class="form-group col-span-2">
+            <label for="setting-textEffect">Efek Teks (Text Effect)</label>
+            <select id="setting-textEffect" class="form-control">
+              <option value="stroke">✏️ Garis Tepi Hitam (Black Outline - Sharp HD)</option>
+              <option value="shadow">☁️ Bayangan Soft (Soft Drop Shadow)</option>
+              <option value="glow">🌟 Glow Hitam (Dark Glow)</option>
+              <option value="none">🚫 Tanpa Efek (None)</option>
+            </select>
+          </div>
+
+          <div class="form-group col-span-2">
+            <div class="label-row">
+              <label for="setting-fontSize">Font Size</label>
+              <span class="value-badge"><span id="val-fontSize">28</span>px</span>
+            </div>
+            <input type="range" id="setting-fontSize" class="form-range" min="12" max="72" value="28">
+          </div>
+
+          <div class="form-group col-span-2">
+            <div class="label-row">
+              <label for="setting-opacity">Opacity</label>
+              <span class="value-badge"><span id="val-opacity">1.0</span></span>
+            </div>
+            <input type="range" id="setting-opacity" class="form-range" min="0.1" max="1.0" step="0.05" value="1.0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Lyrics & Sync Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Lyrics Options</h2>
+        </div>
+        <div class="card-body form-grid">
+          <div class="form-group col-span-2 toggle-grid">
+            <label class="toggle-control">
+              <input type="checkbox" id="setting-showPrevious" checked>
+              <span class="toggle-switch"></span>
+              <span class="toggle-label">Show Previous Line</span>
+            </label>
+
+            <label class="toggle-control">
+              <input type="checkbox" id="setting-showNext" checked>
+              <span class="toggle-switch"></span>
+              <span class="toggle-label">Show Next Line</span>
+            </label>
+
+            <label class="toggle-control">
+              <input type="checkbox" id="setting-animation" checked>
+              <span class="toggle-switch"></span>
+              <span class="toggle-label">Enable Slide Animation</span>
+            </label>
+          </div>
+
+          <div class="form-group col-span-2">
+            <label for="setting-lyricsOffsetMs">Lyrics Offset (ms)</label>
+            <input type="number" id="setting-lyricsOffsetMs" class="form-control" min="-5000" max="5000" step="100" value="0" placeholder="0 ms">
+            <span class="help-text">Nilai negatif (-) untuk memajukan lirik lebih cepat</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Window Behavior Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Window Behavior</h2>
+        </div>
+        <div class="card-body toggle-grid">
+          <label class="toggle-control">
+            <input type="checkbox" id="setting-alwaysOnTop" checked>
+            <span class="toggle-switch"></span>
+            <span class="toggle-label">Always on Top</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="setting-clickThrough" checked>
+            <span class="toggle-switch"></span>
+            <span class="toggle-label">Click Through (Tembus Klik)</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="setting-autoShow" checked>
+            <span class="toggle-switch"></span>
+            <span class="toggle-label">Auto Show/Hide</span>
+          </label>
+
+          <label class="toggle-control">
+            <input type="checkbox" id="setting-startWithWindows">
+            <span class="toggle-switch"></span>
+            <span class="toggle-label">Start with Windows</span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <button id="btn-save" class="btn-action btn-save">Save Settings</button>
+      <button id="btn-reset-pos" class="btn-action btn-secondary">Reset Position</button>
+      <button id="btn-reset-all" class="btn-action btn-secondary">Reset All</button>
+    </footer>
+  </div>
+
+  <script type="module" src="./settings.ts"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify Lyrics Settings</title>
+  <link rel="stylesheet" href="./settings.css">
+</head>
+<body>
+  <div class="window-drag"></div>
+  <div class="container">
+    <header>
+      <h1>Settings</h1>
+      <div id="version">v1.0.0</div>
+    </header>
+
+    <section class="card">
+      <h2>Spotify Connection</h2>
+      <div class="flex-row">
+        <span id="spotify-status-badge" class="badge">Checking...</span>
+        <span id="spotify-username"></span>
+      </div>
+      <div class="actions">
+        <button id="btn-login" class="btn-primary">Login</button>
+        <button id="btn-logout" class="btn-secondary hidden">Logout</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Overlay Appearance</h2>
+      <div class="form-group">
+        <label>Font Family</label>
+        <select id="setting-fontFamily">
+          <option value="Segoe UI">Segoe UI</option>
+          <option value="Inter">Inter</option>
+          <option value="Arial">Arial</option>
+          <option value="sans-serif">Sans-serif</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Font Size (<span id="val-fontSize">28</span>px)</label>
+        <input type="range" id="setting-fontSize" min="12" max="72" value="28">
+      </div>
+      <div class="form-group">
+        <label>Font Weight</label>
+        <select id="setting-fontWeight">
+          <option value="300">Light</option>
+          <option value="400">Regular</option>
+          <option value="500">Medium</option>
+          <option value="700">Bold</option>
+          <option value="900">Black</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Text Color</label>
+        <input type="color" id="setting-color" value="#ffffff">
+      </div>
+      <div class="form-group">
+        <label>Opacity (<span id="val-opacity">1.0</span>)</label>
+        <input type="range" id="setting-opacity" min="0.1" max="1.0" step="0.1" value="1.0">
+      </div>
+      <div class="form-group">
+        <label>Alignment</label>
+        <select id="setting-alignment">
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-textShadow" checked>
+        <label for="setting-textShadow">Enable Text Shadow</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lyrics</h2>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-showPrevious" checked>
+        <label for="setting-showPrevious">Show Previous Line</label>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-showNext" checked>
+        <label for="setting-showNext">Show Next Line</label>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-animation" checked>
+        <label for="setting-animation">Enable Animation</label>
+      </div>
+      <div class="form-group">
+        <label>Lyrics Offset (ms) - negative to show earlier</label>
+        <input type="number" id="setting-lyricsOffsetMs" min="-5000" max="5000" value="0">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Behavior</h2>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-alwaysOnTop" checked>
+        <label for="setting-alwaysOnTop">Always on Top</label>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-clickThrough" checked>
+        <label for="setting-clickThrough">Click Through</label>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-autoShow" checked>
+        <label for="setting-autoShow">Auto Show/Hide Overlay</label>
+      </div>
+      <div class="form-group checkbox">
+        <input type="checkbox" id="setting-startWithWindows">
+        <label for="setting-startWithWindows">Start with Windows</label>
+      </div>
+    </section>
+
+    <footer>
+      <button id="btn-save" class="btn-primary">Save Settings</button>
+      <button id="btn-reset-pos" class="btn-secondary">Reset Position</button>
+      <button id="btn-reset-all" class="btn-secondary">Reset All</button>
+    </footer>
+  </div>
+  <script type="module" src="./settings.ts"></script>
+</body>
+</html>
